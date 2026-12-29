@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Comics | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          18px/1.55 "Comic Neue",
+          cursive;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand,
+      .btn {
+        font-family: Bangers, Impact, sans-serif;
+        letter-spacing: 0.05em;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px dashed #888;
+        outline-offset: 4px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808ee;
+        border-bottom: 4px solid #fff;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font-size: 1.6rem;
+      }
+      .brand img {
+        width: 46px;
+        height: 46px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+        perspective: 900px;
+      }
+      header img {
+        width: min(400px, 80vw);
+        aspect-ratio: 1;
+        object-fit: contain;
+        filter: drop-shadow(10px 10px 0 #ffffff30);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(3.4rem, 13vw, 8rem);
+        transform: rotate(-3deg);
+        text-shadow:
+          5px 5px 0 #000,
+          9px 9px 0 #777;
+        margin: 20px 0;
+      }
+      .bubble {
+        background: #fff;
+        color: #000;
+        border-radius: 45%;
+        padding: 22px 40px;
+        position: relative;
+        max-width: 520px;
+        font-weight: 700;
+      }
+      .bubble::before {
+        content: "";
+        position: absolute;
+        top: -22px;
+        left: 46%;
+        border: 14px solid #0000;
+        border-bottom: 24px solid #fff;
+        border-top: 0;
+      }
+      .btn {
+        font-size: 1.3rem;
+        color: #000;
+        background: #fff;
+        border: 3px solid #000;
+        outline-offset: 3px;
+        padding: 9px 22px;
+        margin-top: 24px;
+        cursor: pointer;
+        display: inline-block;
+        box-shadow: 5px 5px 0 #777;
+        transition: 0.15s;
+      }
+      .btn:hover {
+        transform: rotate(-3deg) scale(1.06);
+      }
+      section {
+        max-width: 1100px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        margin-bottom: 26px;
+      }
+      .panels {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+      }
+      .panel {
+        grid-column: span 3;
+        background: #f4f4f4;
+        color: #000;
+        border: 5px solid #000;
+        outline: 3px solid #fff;
+        padding: 26px;
+        min-height: 190px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        transition: transform 0.25s;
+      }
+      .panel.wide {
+        grid-column: span 6;
+      }
+      .panel.dark {
+        background: #161616;
+        color: #fff;
+      }
+      .panel.dots {
+        background: radial-gradient(#0004 2px, #0000 3px) 0 0/11px 11px #ddd;
+      }
+      .panel:hover {
+        transform: scale(1.03) rotate(-1deg);
+        position: relative;
+        z-index: 1;
+      }
+      h3 {
+        font-size: 1.8rem;
+        margin-bottom: 6px;
+      }
+      .panel p {
+        font-weight: 700;
+      }
+      #pad {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #fff;
+        border: 6px solid #000;
+        outline: 3px solid #fff;
+        touch-action: none;
+        cursor: crosshair;
+      }
+      footer {
+        border-top: 4px solid #fff;
+        padding: 32px 5vw;
+        background: #080808;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @media (max-width: 650px) {
+        .panel {
+          grid-column: span 6;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Comics</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <img id="logo" src="logo.png" alt="RGN Comics emblem" />
+      <h1>RGN Comics</h1>
+      <p class="bubble">
+        Illustration, comics and visual storytelling. Our first pages are on the
+        drawing board!
+      </p>
+      <a class="btn" href="#sketch">Draw something</a>
+    </header>
+    <section>
+      <h2>What we draw</h2>
+      <div class="panels">
+        <article class="panel wide dots">
+          <h3>Original comics and manga</h3>
+          <p>New worlds and characters, told panel by panel.</p>
+        </article>
+        <article class="panel dark">
+          <h3>Character design</h3>
+          <p>Faces, silhouettes and personalities you remember.</p>
+        </article>
+        <article class="panel">
+          <h3>Digital illustration</h3>
+          <p>Finished artwork made on screen.</p>
+        </article>
+        <article class="panel">
+          <h3>Concept art</h3>
+          <p>Exploring how a world could look before it is built.</p>
+        </article>
+        <article class="panel dark">
+          <h3>Storyboarding</h3>
+          <p>Planning shots and timing for stories in motion.</p>
+        </article>
+        <article class="panel wide">
+          <h3>Graphic novels</h3>
+          <p>Longer stories with room to breathe.</p>
+        </article>
+        <article class="panel wide dark">
+          <h3>Visual narratives</h3>
+          <p>Ideas explained and stories told through pictures.</p>
+        </article>
+      </div>
+    </section>
+    <section id="sketch">
+      <h2>Your panel</h2>
+      <canvas
+        id="pad"
+        width="960"
+        height="540"
+        role="img"
+        aria-label="Sketch pad. Draw with a mouse, finger or pen."
+      ></canvas
+      ><button class="btn" id="erase">Clear panel</button>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const pad = $("#pad"),
+        d = pad.getContext("2d");
+      let last = null;
+      const pos = (e) => {
+        const b = pad.getBoundingClientRect();
+        return [
+          ((e.clientX - b.left - pad.clientLeft) * 960) / pad.clientWidth,
+          ((e.clientY - b.top - pad.clientTop) * 540) / pad.clientHeight,
+        ];
+      };
+      function stroke(e) {
+        if (!last) return;
+        const p = pos(e);
+        d.lineWidth = 6;
+        d.lineCap = "round";
+        d.beginPath();
+        d.moveTo(...last);
+        d.lineTo(...p);
+        d.stroke();
+        last = p;
+      }
+      pad.onpointerdown = (e) => {
+        pad.setPointerCapture(e.pointerId);
+        last = pos(e);
+        stroke(e);
+      };
+      pad.onpointermove = stroke;
+      pad.onpointerup = pad.onpointercancel = () => (last = null);
+      $("#erase").onclick = () => d.clearRect(0, 0, 960, 540);
+      const cv = $("#bg"),
+        c = cv.getContext("2d");
+      let W,
+        H,
+        mx = 0;
+      function draw() {
+        c.clearRect(0, 0, W, H);
+        const off = (scrollY * 0.25) % 26;
+        c.fillStyle = "#ffffff1c";
+        for (let y = -off; y < H + 26; y += 26)
+          for (let x = ((mx * 30) % 26) - 26; x < W + 26; x += 26) {
+            const r = Math.max(0, 3.8 * (y / H));
+            c.beginPath();
+            c.arc(x, y, r, 0, 7);
+            c.fill();
+          }
+        c.save();
+        c.translate(W / 2 + mx * 40, H * 0.35 - scrollY * 0.08);
+        c.fillStyle = "#ffffff0b";
+        for (let i = 0; i < 28; i++) {
+          c.rotate(Math.PI / 14);
+          c.beginPath();
+          c.moveTo(90, 0);
+          c.lineTo(W + H, -40);
+          c.lineTo(W + H, 40);
+          c.fill();
+        }
+        c.restore();
+      }
+      let queued = false;
+      function redraw() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          draw();
+        });
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        draw();
+      }
+      addEventListener("resize", size);
+      size();
+      addEventListener("scroll", redraw, { passive: true });
+      if (!still)
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 30}deg) rotateX(${-my * 30}deg)`;
+          redraw();
+        });
+    </script>
+  </body>
+</html>
