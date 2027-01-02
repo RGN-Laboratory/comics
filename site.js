@@ -45,7 +45,7 @@ sw|Kiswahili|Mwanzo|Katuni|Michoro na meme|Kuhusu|Inakuja hivi karibuni`.split('
     return Promise.all(ids.map(id => loadWork(root, id)));
   };
   addEventListener('DOMContentLoaded', () => {
-    document.querySelector('footer')?.insertAdjacentHTML('afterbegin', '<p style="width:100%">Please don’t take anything here too seriously. If you have a problem with any comic, illustration, meme or anything else here, email <a href="mailto:rgn.works.official@gmail.com?subject=Please%20check%20this%20on%20RGN%20Comics">rgn.works.official@gmail.com</a> and I will update or delete it.</p>');
+    document.querySelector('footer')?.insertAdjacentHTML('afterbegin', '<p style="width:100%">Please don’t take anything here too seriously. If you have a problem with any comic, illustration, meme or anything else here, email <a href="mailto:rgn.works.official@gmail.com?subject=Please%20check%20this%20on%20RGN%20Comics">rgn.works.official@gmail.com</a> and we will update or delete it.</p>');
     const nav = document.getElementById('nav'), here = location.pathname.split('/').pop().replace('.html', '') || 'index';
     const links = [['index', './'], ['comics', 'comics.html'], ['gallery', 'gallery.html'], ['about', 'about.html']];
     nav.outerHTML = `<nav class="top"><a class="brand" href="./"><img src="logo.png" alt="">RGN Comics</a><div class="links">${links.map(([k, u], i) =>
