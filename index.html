@@ -51,28 +51,6 @@
         inset: 0;
         z-index: -1;
       }
-      nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 5vw;
-        position: sticky;
-        top: 0;
-        background: #080808ee;
-        border-bottom: 4px solid #fff;
-        z-index: 2;
-      }
-      .brand {
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        font-size: 1.6rem;
-      }
-      .brand img {
-        width: 46px;
-        height: 46px;
-        object-fit: contain;
-      }
       header {
         min-height: 92vh;
         display: flex;
@@ -224,13 +202,12 @@
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4842078628858594"
      crossorigin="anonymous"></script>
+<script src="site.js"></script>
+<link rel="stylesheet" href="site.css">
 </head>
   <body>
     <canvas id="bg" aria-hidden="true"></canvas>
-    <nav>
-      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Comics</a
-      ><a href="https://rgnlabs.in">RGN Laboratory</a>
-    </nav>
+    <div id="nav"></div>
     <header id="top">
       <img id="logo" src="logo.png" alt="RGN Comics emblem" />
       <h1>RGN Comics</h1>

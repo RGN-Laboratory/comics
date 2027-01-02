@@ -1,0 +1,13 @@
+One work = one folder. Keep all its files inside it.
+
+COMIC: copy library/_template to library/my-story and put in comic.html (editor export), cover.jpg
+and, as your master copy, comic-project.json. Then add the folder name to library/list.json: ["my-story"]
+
+ILLUSTRATION OR MEME: copy illustrations/_template to illustrations/my-art, put in art.jpg,
+then add the name to illustrations/list.json: ["my-art"]
+
+subtitles.json: title and caption per language code. A missing language shows English.
+"pages" are subtitles under the page: one per file if "pages" in info.json lists several files,
+otherwise one per page of the comic. Speech bubble text stays inside comic.html.
+"prompt" (optional) is shown with the artwork. Leave "" to hide it.
+Preview with: python3 -m http.server

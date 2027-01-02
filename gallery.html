@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Illustration & memes | RGN Comics</title><link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
+<script src="site.js"></script>
+<link rel="stylesheet" href="site.css">
+<link rel="canonical" href="https://comics.rgnlabs.in/gallery.html" />
+      <meta name="robots" content="index, follow" />
+  <!-- Google Analytics 4 - RGN Laboratory -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ENH3Y7BDR1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ENH3Y7BDR1');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4842078628858594"
+     crossorigin="anonymous"></script>
+</head><body><div id="nav"></div>
+<main><h1 data-t="4">Illustration &amp; memes</h1><p>Artwork and memes will appear here.</p><div class="grid" id="shelf"><div class="card"><h2 data-t="6">Coming soon</h2></div><div class="card"><h2 data-t="6">Coming soon</h2></div><div class="card"><h2 data-t="6">Coming soon</h2></div><div class="card"><h2 data-t="6">Coming soon</h2></div></div><dialog id="view" style="margin:auto;max-width:min(92vw,900px);padding:16px;background:var(--bg);color:var(--fg);border:5px solid var(--fg)">
+<img id="art" alt="" style="max-width:100%;max-height:70vh;display:block;margin:auto"><h2 id="name" dir="auto"></h2><p id="cap" dir="auto"></p><p id="pr" dir="auto" style="white-space:pre-wrap"></p>
+<form method="dialog"><button>Close</button></form></dialog>
+<script>
+const card=(w,href)=>{const a=document.createElement('a'),s=w.words();a.className='card';a.href=href;
+  if(w.cover||w.image){const i=new Image();i.src=w.dir+(w.cover||w.image);i.alt=s.title||'';a.append(i)}
+  const h=document.createElement('h2');h.textContent=s.title||w.id;h.dir='auto';a.append(h);return a};
+loadShelf('illustrations').then(list=>{
+  if(!list.length)return;
+  const show=()=>shelf.replaceChildren(...list.map(w=>{
+    const a=card(w,w.dir+w.image);
+    a.onclick=e=>{e.preventDefault();const t=w.words();art.src=a.href;art.alt=t.title||'';
+      document.getElementById('name').textContent=t.title||w.id;cap.textContent=t.caption||'';
+      pr.textContent=w.prompt?'Prompt: '+w.prompt:'';view.showModal()};
+    return a}));
+  show();addEventListener('lang',show)});
+</script>
+</main>
+<footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    <nav aria-label="RGN legal pages" style="display:flex;flex-wrap:wrap;gap:.6rem 1rem;width:100%;margin-top:1rem;padding-top:1rem;border-top:1px solid #333"><a href="https://rgnlabs.in/about">About Us</a><a href="https://rgnlabs.in/contact">Contact Us</a><a href="https://rgnlabs.in/privacy-policy">Privacy Policy</a><a href="https://rgnlabs.in/terms">Terms</a><a href="https://rgnlabs.in/disclaimer">Disclaimer</a><a href="https://rgnlabs.in/cookie-policy">Cookie Policy</a><a href="https://rgnlabs.in/editorial-policy">Editorial Policy</a></nav></footer>
+</body></html>

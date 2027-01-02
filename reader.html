@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reader | RGN Comics</title><link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
+<script src="site.js"></script><link rel="stylesheet" href="site.css">
+<style>
+#desk{position:relative;height:78vh;perspective:1600px;background:radial-gradient(#8884 2px,#0000 3px) 0 0/12px 12px}
+#desk:fullscreen{height:100vh;background-color:var(--bg)}
+iframe{width:100%;height:100%;border:0;transform-origin:left center}
+.flip{animation:flip .35s ease-out}.back{animation:back .35s ease-out}
+@keyframes flip{from{transform:rotateY(-55deg);opacity:.2}}
+@keyframes back{from{transform:rotateY(35deg);opacity:.2}}
+#bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:12px}
+#seek{flex:1;min-width:140px;max-width:360px}
+button:disabled{opacity:.35}
+</style></head><body><div id="nav"></div>
+<div id="desk"><iframe id="f" title="Comic page"></iframe></div>
+<p id="subline" dir="auto" style="text-align:center;padding:8px 5vw"></p>
+<div id="bar"><button id="prev">Previous</button><input id="seek" type="range" min="1" value="1" aria-label="Page"><span id="count" aria-live="polite"></span><button id="next">Next</button>
+<select id="cl" aria-label="Comic language" hidden></select><button id="zoom">Zoom</button><button id="full">Full screen</button></div>
+<script>
+const zoomBtn = document.getElementById("zoom");
+const id = new URLSearchParams(location.search).get('c');
+let comic, file = 0, n = 0, zoom = 1, clang, stages = [], x0 = null;
+const doc = () => f.contentDocument;
+const say = t => count.textContent = t;
+
+function paint(anim) {
+  const d = doc(); stages = [...d.querySelectorAll('.stage')];
+  if (!stages.length) return;
+  n = Math.max(0, Math.min(n, stages.length - 1));
+  stages.forEach((s, i) => s.style.display = i === n ? 'block' : 'none');
+  const s = stages[n], img = s.querySelector('img');
+  const fit = () => { s.style.width = `calc(min(96vw, 96vh * ${img.naturalWidth / img.naturalHeight || .7}) * ${zoom})`; };
+  img.complete ? fit() : img.onload = fit;
+  scrollBox(d);
+  const many = comic.pages.length > 1;
+  seek.max = many ? comic.pages.length : stages.length;
+  seek.value = (many ? file : n) + 1;
+  say(many ? `${file + 1} / ${comic.pages.length}` + (stages.length > 1 ? `, ${n + 1} / ${stages.length}` : '') : `${n + 1} / ${stages.length}`);
+  prev.disabled = !file && !n;
+  next.disabled = file === comic.pages.length - 1 && n === stages.length - 1;
+  const words = comic.words(clang), at = comic.pages.length > 1 ? file : n;
+  subline.textContent = words.pages?.[at] || words.caption || '';
+  document.title = (words.title || id) + ' | RGN Comics';
+  if (anim) { f.className = ''; f.offsetWidth; f.className = anim; }
+  try { localStorage.setItem('at:' + id, JSON.stringify([file, n])); } catch {}
+}
+const scrollBox = d => d.defaultView.scrollTo(0, 0);
+function load() { f.src = comic.dir + comic.pages[file]; }
+function go(step) {
+  if (!comic) return;
+  const a = step > 0 ? 'flip' : 'back';
+  if (stages[n + step]) { n += step; paint(a); }
+  else if (comic.pages[file + step]) { file += step; n = step > 0 ? 0 : 999; load(); }
+}
+const key = e => {
+  if (e.target.matches('input,select')) return;
+  const rtl = comic && comic.rtl ? -1 : 1;
+  if (e.key === 'ArrowRight') go(rtl);
+  if (e.key === 'ArrowLeft') go(-rtl);
+};
+f.onload = () => {
+  if (!comic) return;
+  const d = doc(), l = d && d.getElementById('l');
+  if (!d || !d.querySelector('main')) return say('This page could not be opened.');
+  d.head.insertAdjacentHTML('beforeend', '<style>body{margin:0!important;max-width:none!important;padding:0!important;min-height:100vh;display:flex;background:transparent}main{margin:auto}.stage{margin:0!important}#l{display:none}</style>');
+  if (l) {
+    cl.replaceChildren(...[...l.options].map(o => new Option(o.text, o.value)));
+    const has = v => [...l.options].some(o => o.value === v);
+    clang = [clang, document.getElementById('ui').value, l.value].find(has);
+    cl.value = l.value = clang; l.onchange(); cl.hidden = false;
+  }
+  paint(file || n ? 'flip' : '');
+  d.addEventListener('keydown', key);
+  d.addEventListener('pointerdown', e => x0 = e.screenX);
+  d.addEventListener('pointerup', e => {
+    const move = e.screenX - x0, rtl = comic.rtl ? -1 : 1;
+    if (zoom === 1 && Math.abs(move) > 50) go((move < 0 ? 1 : -1) * rtl);
+  });
+};
+cl.onchange = () => { const l = doc().getElementById('l'); clang = l.value = cl.value; l.onchange(); paint(); };
+prev.onclick = () => go(-1); next.onclick = () => go(1);
+seek.oninput = () => {
+  if (!comic) return;
+  if (comic.pages.length > 1) { file = seek.value - 1; n = 0; load(); } else { n = seek.value - 1; paint(); }
+};
+
+zoomBtn.onclick = () => { zoom = zoom === 1 ? 1.8 : 1; paint(); };
+full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : desk.requestFullscreen?.();
+addEventListener('keydown', key);
+addEventListener('lang', () => { if (comic && stages.length) paint(); });
+loadShelf('library').then(async list => {
+  comic = list.find(c => c.id === id);
+  if (!comic || !comic.pages) return say('Coming soon. Pick a comic from the Comics page.');
+  try { [file, n] = JSON.parse(localStorage.getItem('at:' + id)) || [0, 0]; } catch {}
+  if (!comic.pages[file]) file = 0;
+  load();
+});
+</script></body></html>

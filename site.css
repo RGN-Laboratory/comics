@@ -1,0 +1,30 @@
+:root{color-scheme:dark;--bg:#080808;--fg:#f4f4f4}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--fg:#111}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:18px/1.55 "Comic Neue",system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3,.brand,.btn{font-family:Bangers,Impact,sans-serif;letter-spacing:.05em;font-weight:400;line-height:1.2}
+nav.top{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding:12px 5vw;position:sticky;top:0;background:var(--bg);border-bottom:4px solid var(--fg);z-index:5}
+.brand{display:flex;gap:10px;align-items:center;font-size:1.6rem;text-decoration:none}
+.brand img{width:46px;height:46px;object-fit:contain}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px}
+.links a{text-decoration:none;font-weight:700;padding:2px 8px}
+.links [aria-current]{background:var(--fg);color:var(--bg);transform:rotate(-2deg)}
+select,button{font:inherit;background:var(--bg);color:var(--fg);border:2px solid var(--fg);padding:3px 10px;cursor:pointer}
+:focus-visible{outline:3px dashed #888;outline-offset:3px}
+main{max-width:1100px;margin:auto;padding:48px 5vw;min-height:70vh}
+main h1{font-size:clamp(2.6rem,8vw,5rem);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px;margin-top:28px}
+.card{display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4;padding:16px;border:5px solid var(--fg);box-shadow:8px 8px 0 #7778;text-decoration:none;background:radial-gradient(#8885 2px,#0000 3px) 0 0/11px 11px;transition:transform .2s}
+a.card:hover{transform:rotate(-2deg) scale(1.03)}
+.card img{width:100%;flex:1;min-height:0;object-fit:cover}
+.btn{display:inline-block;margin-top:20px;font-size:1.3rem;padding:9px 22px;background:var(--fg);color:var(--bg);text-decoration:none;box-shadow:5px 5px 0 #777}
+footer{border-top:4px solid var(--fg);padding:32px 5vw;display:flex;flex-wrap:wrap;gap:16px}
+footer nav{position:static!important;border:0!important;padding-inline:0!important;background:none!important}
+:root[data-theme=light] body{background:#fff;color:#111}
+:root[data-theme=light] :is(nav.top,footer){background:#fff;border-color:#111}
+:root[data-theme=light] #bg{filter:invert(1)}
+:root[data-theme=light] h1{text-shadow:5px 5px 0 #ccc}
+:root[data-theme=light] :is(.bubble,.panel,#pad){outline:3px solid #111}
+:root[data-theme=light] .bubble{border:3px solid #111;outline:0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
