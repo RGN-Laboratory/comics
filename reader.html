@@ -4,8 +4,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
 <script src="site.js"></script><link rel="stylesheet" href="site.css">
 <style>
-#desk{position:relative;height:78vh;perspective:1600px;background:radial-gradient(#8884 2px,#0000 3px) 0 0/12px 12px}
-#desk:fullscreen{height:100vh;background-color:var(--bg)}
+body{display:flex;flex-direction:column;min-height:100dvh;height:100dvh}
+nav.top{position:static}
+#desk{position:relative;flex:1;min-height:360px;perspective:1600px;background:radial-gradient(#8884 2px,#0000 3px) 0 0/12px 12px}
+#desk:fullscreen{background-color:var(--bg)}
 iframe{width:100%;height:100%;border:0;transform-origin:left center}
 .flip{animation:flip .35s ease-out}.back{animation:back .35s ease-out}
 @keyframes flip{from{transform:rotateY(-55deg);opacity:.2}}
